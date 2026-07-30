@@ -1,0 +1,145 @@
+﻿@model IEnumerable<RoomStyler.Models.Product>
+@{
+    ViewData["Title"] = "Admin Control Center";
+    var orders = ViewBag.Orders as IEnumerable<RoomStyler.Models.Order>;
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-4 display-font">Studio Dashboard</h1>
+        <a asp-action="AddProduct" class="btn btn-luxury-primary"><i class="bi bi-plus-lg me-1"></i> Add Product</a>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="p-4 bg-white border">
+                <h6 class="text-uppercase text-muted small">Gross Revenue</h6>
+                <h2 class="display-5 display-font mb-0 text-success">$@(((decimal)(ViewBag.TotalRevenue ?? 0)).ToString("F2"))</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white border">
+                <h6 class="text-uppercase text-muted small">Total Orders</h6>
+                <h2 class="display-5 display-font mb-0">@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white border">
+                <h6 class="text-uppercase text-muted small">Active Products</h6>
+                <h2 class="display-5 display-font mb-0 text-primary">@ViewBag.ActiveProducts</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-4 bg-white border">
+                <h6 class="text-uppercase text-muted small">Out of Stock</h6>
+                <h2 class="display-5 display-font mb-0 text-danger">@ViewBag.OutOfStockCount</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Management Table -->
+    <h3 class="display-font mb-3">Catalog Management</h3>
+    <div class="table-responsive bg-white border mb-5">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-uppercase small">
+                <tr>
+                    <th>Thumbnail</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var prod in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@prod.ImageUrl" alt="@prod.Name" style="width: 48px; height: 48px; object-fit: cover;" class="border" />
+                        </td>
+                        <td class="fw-semibold">@prod.Name</td>
+                        <td>@prod.Category</td>
+                        <td>$@prod.Price.ToString("F2")</td>
+                        <td>@prod.Stock</td>
+                        <td>
+                            @if (prod.Stock > 0)
+                            {
+                                <span class="badge bg-success text-uppercase">In Stock</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger text-uppercase">Out of Stock</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <a asp-action="EditProduct" asp-route-id="@prod.Id" class="btn btn-sm btn-outline-dark rounded-0">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+
+                                <form asp-action="ToggleStock" asp-route-id="@prod.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-warning rounded-0">
+                                        <i class="bi bi-toggle-on"></i> Toggle Stock
+                                    </button>
+                                </form>
+
+                                <form asp-action="DeleteProduct" asp-route-id="@prod.Id" method="post" onsubmit="return confirm('Delete this product?');" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-0">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Orders Overview Table -->
+    <h3 class="display-font mb-3">Recent Client Orders</h3>
+    <div class="table-responsive bg-white border">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light text-uppercase small">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Date</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (orders != null && orders.Any())
+                {
+                    @foreach (var order in orders)
+                    {
+                        <tr>
+                            <td class="small text-muted">@order.Id</td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.OrderDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>$@order.TotalPrice.ToString("F2")</td>
+                            <td><span class="badge bg-dark">@order.Status</span></td>
+                            <td>
+                                <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="orderId" value="@order.Id" />
+                                    <select name="status" class="form-select form-select-sm rounded-0">
+                                        <option value="Pending" selected="@(order.Status == "Pending")">Pending</option>
+                                        <option value="Processing" selected="@(order.Status == "Processing")">Processing</option>
+                                        <option value="Shipped" selected="@(order.Status == "Shipped")">Shipped</option>
+                                        <option value="Delivered" selected="@(order.Status == "Delivered")">Delivered</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-luxury-outline py-1 px-2">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

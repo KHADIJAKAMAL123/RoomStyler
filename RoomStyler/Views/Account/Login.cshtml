@@ -1,0 +1,36 @@
+﻿@model RoomStyler.DTOs.LoginDto
+@{
+    ViewData["Title"] = "Account Login";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card luxury-card p-4">
+                <h2 class="display- font text-center mb-4">Client Portal</h2>
+
+                <form asp-action="Login" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label text-uppercase small"></label>
+                        <input asp-for="Email" class="form-control rounded-0" placeholder="name@domain.com" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label text-uppercase small"></label>
+                        <input asp-for="Password" class="form-control rounded-0" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-luxury-primary w-100 py-3">Sign In</button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="small text-muted mb-0">Don't have an account? <a asp-action="Register" class="text-dark fw-bold">Register Studio Access</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,187 @@
+﻿@model IEnumerable<RoomStyler.Models.Product>
+@{
+    ViewData["Title"] = "Luxury Interior Curation";
+}
+
+<!-- Section 1 & 2: Glass Nav integrated into Layout, Hero Banner Carousel -->
+<section class="hero-carousel position-relative">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="5000">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80" class="d-block w-100" alt="Minimalist Living Area">
+                <div class="hero-overlay-content">
+                    <h1 class="display-2 display-font mb-3">Refined Living Architecture</h1>
+                    <p class="fs-5 fw-light mb-4">Discover curated furniture and minimalist aesthetic items for high-end interiors.</p>
+                    <a asp-action="Products" class="btn btn-luxury-primary me-2">Explore Collection</a>
+                </div>
+            </div>
+            <div class="carousel-item" data-bs-interval="5000">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1920&q=80" class="d-block w-100" alt="Japandi Interior">
+                <div class="hero-overlay-content">
+                    <h1 class="display-2 display-font mb-3">Harmonious Japandi Crafts</h1>
+                    <p class="fs-5 fw-light mb-4">Functional simplicity crafted with organic textures and natural wood elements.</p>
+                    <a asp-action="Products" asp-route-style="Japandi" class="btn btn-luxury-primary">Shop Japandi Style</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<!-- Section 3: Best Sellers Grid -->
+<section class="py-5 my-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase text-muted letter-spacing mb-2">Selected Works</h6>
+            <h2 class="display-4 display-font">Best Seller Iconics</h2>
+        </div>
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model.Take(3))
+                {
+                    <div class="col-md-4">
+                        <div class="card luxury-card h-100">
+                            <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height: 300px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column">
+                                <span class="text-uppercase text-muted small mb-1">@item.Category</span>
+                                <h5 class="card-title display-font mb-2">@item.Name</h5>
+                                <p class="card-text text-muted small flex-grow-1">@item.Description</p>
+                                <div class="d-flex align-items-center justify-content-between mt-3">
+                                    <span class="badge badge-price">$@item.Price.ToString("F2")</span>
+                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.Id" class="btn btn-luxury-outline py-2 px-3">Add to Bag</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center text-muted">No best-selling items currently available.</div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Category Explorer Cards -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 display-font">Explore Spaces</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <a asp-action="Products" asp-route-category="Living Room" class="tile-card d-block text-decoration-none">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" alt="Living Room">
+                    <div class="tile-overlay"><h4 class="display-font mb-0">Living Room</h4></div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a asp-action="Products" asp-route-category="Bedroom" class="tile-card d-block text-decoration-none">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7ede433c5173?auto=format&fit=crop&w=800&q=80" alt="Bedroom">
+                    <div class="tile-overlay"><h4 class="display-font mb-0">Bedroom</h4></div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a asp-action="Products" asp-route-category="Dining" class="tile-card d-block text-decoration-none">
+                    <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80" alt="Dining">
+                    <div class="tile-overlay"><h4 class="display-font mb-0">Dining Room</h4></div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a asp-action="Products" asp-route-category="Office" class="tile-card d-block text-decoration-none">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Office">
+                    <div class="tile-overlay"><h4 class="display-font mb-0">Workspace</h4></div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: Shop Through Styles Matrix -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4">
+                <h2 class="display-4 display-font">Architectural Style Matrix</h2>
+                <p class="text-muted">Filtering modern sanctuaries through precise design philosophies.</p>
+            </div>
+            <div class="col-md-8">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-4 border text-center h-100 bg-white">
+                            <h4 class="display-font">Minimalist</h4>
+                            <p class="small text-muted">Clean geometry & neutral tones.</p>
+                            <a asp-action="Products" asp-route-style="Minimalist" class="btn btn-luxury-outline py-2 px-3">Filter</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 border text-center h-100 bg-white">
+                            <h4 class="display-font">Japandi</h4>
+                            <p class="small text-muted">Wabi-sabi meets Nordic utility.</p>
+                            <a asp-action="Products" asp-route-style="Japandi" class="btn btn-luxury-outline py-2 px-3">Filter</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-4 border text-center h-100 bg-white">
+                            <h4 class="display-font">Warm Nordic</h4>
+                            <p class="small text-muted">Cosy hygge textures and wood.</p>
+                            <a asp-action="Products" asp-route-style="Warm Nordic" class="btn btn-luxury-outline py-2 px-3">Filter</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Monochromatic Trusted Partners Strip -->
+<section class="py-4 border-top border-bottom bg-white opacity-75">
+    <div class="container">
+        <div class="row text-center text-uppercase fw-semibold tracking-wide text-muted">
+            <div class="col">Studio Architectural Digest</div>
+            <div class="col">Elle Decor Atelier</div>
+            <div class="col">Vogue Living</div>
+            <div class="col">Frame Magazine</div>
+            <div class="col">Minimalist Lab</div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: Brand Vision Story + Video Background Block -->
+<section class="video-wrapper my-5">
+    <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-interior-of-a-modern-living-room-4444-large.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+        <div class="container max-w-700">
+            <h2 class="display-3 display-font mb-3">Architecting Calmness</h2>
+            <p class="fs-5 mb-4">We believe interior furniture should create an atmosphere of tranquility and timeless beauty in your modern living space.</p>
+            <a asp-action="About" class="btn btn-luxury-primary">Our Studio Philosophy</a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 8: Testimonials Carousel -->
+<section class="py-5 my-5">
+    <div class="container">
+        <div id="testimonialCarousel" class="carousel slide text-center" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <p class="fs-4 italic display-font text-dark mb-4">"RoomStyler completely redefined our residential penthouse with incredible Japandi accents."</p>
+                    <h6 class="text-uppercase tracking-widest">— Julian Vance, Architectural Client</h6>
+                </div>
+                <div class="carousel-item">
+                    <p class="fs-4 italic display-font text-dark mb-4">"The minimalist aesthetic and structural build quality of their collection is unmatchable."</p>
+                    <h6 class="text-uppercase tracking-widest">— Sophia Laurent, Interior Designer</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

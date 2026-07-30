@@ -1,0 +1,19 @@
+## Visual Studio Junk & Cache Files
+.vs/
+[Bb]in/
+[Ob]j/
+*.user
+*.userosscache
+*.sln.docstates
+
+## Publish Output
+*.pubxml
+*.pubxml.user
+
+## OS Generated Files
+.DS_Store
+Thumbs.db
+
+## Logs & Temp Files
+*.log
+*.tmp
