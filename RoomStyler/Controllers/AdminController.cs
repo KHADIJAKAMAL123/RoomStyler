@@ -146,7 +146,7 @@ namespace RoomStyler.Controllers
             product.ImageUrl = dto.ImageUrl;
             product.Stock = dto.Stock;
 
-            await _productRepository.UpdateAsync(id, product);
+            await _productRepository.UpdateAsync(product);
 
             return RedirectToAction(nameof(Dashboard));
         }
@@ -164,7 +164,7 @@ namespace RoomStyler.Controllers
             if (product != null)
             {
                 product.Stock = product.Stock > 0 ? 0 : 10;
-                await _productRepository.UpdateAsync(id, product);
+                await _productRepository.UpdateAsync(product);
             }
 
             return RedirectToAction(nameof(Dashboard));

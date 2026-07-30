@@ -14,6 +14,13 @@ namespace RoomStyler.Repositories.Implementations
             _users = context.Users;
         }
 
+        public async Task<User?> GetByIdAsync(string id)
+        {
+            return await _users
+                .Find(u => u.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
         public async Task<User?> GetByEmailAsync(string email)
         {
             return await _users
